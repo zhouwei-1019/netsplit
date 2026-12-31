@@ -66,7 +66,7 @@ cargo test --workspace
 ```powershell
 cargo build --release -p netsplit-daemon
 Copy-Item target\release\netsplit-service.exe apps\desktop\src-tauri\resources\netsplit-service.exe -Force
-npx tauri build --bundles nsis --config apps\desktop\src-tauri\tauri.conf.json
+npx tauri build --bundles nsis --config apps\desktop\src-tauri\tauri.conf.json --config apps\desktop\src-tauri\tauri.windows.conf.json
 ```
 
 打包 macOS 通用 `.pkg` 安装包：

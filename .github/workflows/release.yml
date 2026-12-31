@@ -35,7 +35,7 @@ jobs:
           Copy-Item target/release/netsplit-service.exe apps/desktop/src-tauri/resources/netsplit-service.exe -Force
 
       - name: Build Windows NSIS installer
-        run: npx tauri build --bundles nsis --config apps/desktop/src-tauri/tauri.conf.json
+        run: npx tauri build --bundles nsis --config apps/desktop/src-tauri/tauri.conf.json --config apps/desktop/src-tauri/tauri.windows.conf.json
 
       - uses: actions/upload-artifact@v4
         with:

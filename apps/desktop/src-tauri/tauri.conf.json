@@ -4,9 +4,9 @@
   "version": "0.2.0",
   "identifier": "com.netsplit.desktop",
   "build": {
-    "beforeDevCommand": "npm.cmd run dev",
+    "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "npm.cmd run build",
+    "beforeBuildCommand": "npm run build",
     "frontendDist": "../../../dist"
   },
   "app": {
@@ -27,21 +27,11 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
-      "icons/icon.ico"
-    ],
-    "resources": {
-      "resources/netsplit-service.exe": "netsplit-service.exe"
-    },
-    "windows": {
-      "nsis": {
-        "installMode": "perMachine",
-        "languages": ["SimpChinese", "English"],
-        "installerHooks": "../../../packaging/windows/nsis-hooks.nsh"
-      }
-    }
+      "icons/256x256.png",
+      "icons/512x512.png"
+    ]
   }
 }
