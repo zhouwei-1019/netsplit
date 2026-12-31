@@ -1,0 +1,48 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/split-core",
+    "crates/split-ipc",
+    "crates/split-os-win",
+    "crates/split-os-mac",
+    "apps/daemon",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+windows-service = "0.7"
+libc = "0.2"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+] }
+split-core = { path = "crates/split-core" }
+split-ipc = { path = "crates/split-ipc" }
+split-os-win = { path = "crates/split-os-win" }
+split-os-mac = { path = "crates/split-os-mac" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"

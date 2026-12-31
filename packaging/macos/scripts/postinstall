@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+
+SUPPORT_DIR="/Library/Application Support/NetSplit"
+PLIST_DEST="/Library/LaunchDaemons/com.netsplit.daemon.plist"
+DAEMON_SRC="/Applications/NetSplit.app/Contents/Resources/netsplit-service"
+
+mkdir -p "$SUPPORT_DIR"
+
+if [ -f "$DAEMON_SRC" ]; then
+  cp -f "$DAEMON_SRC" "$SUPPORT_DIR/netsplit-service"
+  chown root:wheel "$SUPPORT_DIR/netsplit-service"
+  chmod 0755 "$SUPPORT_DIR/netsplit-service"
+fi
+
+if [ -f "$SUPPORT_DIR/com.netsplit.daemon.plist" ]; then
+  cp -f "$SUPPORT_DIR/com.netsplit.daemon.plist" "$PLIST_DEST"
+  chown root:wheel "$PLIST_DEST"
+  chmod 0644 "$PLIST_DEST"
+fi
+
+launchctl bootout system/com.netsplit.daemon 2>/dev/null || true
+launchctl bootstrap system "$PLIST_DEST"
+exit 0

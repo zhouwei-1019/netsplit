@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+
+# Stop existing LaunchDaemon cleanly before upgrade
+launchctl bootout system/com.netsplit.daemon 2>/dev/null || true
+exit 0

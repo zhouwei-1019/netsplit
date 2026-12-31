@@ -1,0 +1,24 @@
+[package]
+name = "netsplit-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "netsplit-service"
+path = "src/main.rs"
+
+[dependencies]
+split-core.workspace = true
+split-ipc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+split-os-win.workspace = true
+windows-service.workspace = true
+windows.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+split-os-mac.workspace = true
+libc.workspace = true

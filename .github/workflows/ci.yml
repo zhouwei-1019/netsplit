@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies & build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Stage daemon placeholder for Tauri build script (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path apps/desktop/src-tauri/resources | Out-Null
+          New-Item -ItemType File -Force -Path apps/desktop/src-tauri/resources/netsplit-service.exe | Out-Null
+
+      - name: Stage daemon placeholder for Tauri build script (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p apps/desktop/src-tauri/resources
+          touch apps/desktop/src-tauri/resources/netsplit-service
+
+      - name: Run Rust workspace tests
+        run: cargo test --workspace

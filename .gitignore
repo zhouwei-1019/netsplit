@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+*.bak
+*.log
+*.pkg
+.DS_Store
+apps/desktop/src-tauri/resources/netsplit-service
+apps/desktop/src-tauri/resources/*.exe
+apps/desktop/src-tauri/gen/
